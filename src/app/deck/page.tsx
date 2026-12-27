@@ -1,5 +1,8 @@
 import Image from "next/image";
 import { DeckShell } from "@/components/deck/deck-shell";
+import { Navbar } from "@/components/navbar";
+import { Button } from "@/components/ui/button";
+import { Heading, ScriptHighlight } from "@/components/ui/typography";
 import { DeckViewer } from "@/components/deck/deck-viewer";
 import { WalkthroughVideo } from "@/components/deck/walkthrough-video";
 import { APP_SCREENS, COMPETITORS, DECK_PDF, FOUNDER, ROUND } from "@/lib/deck-content";
@@ -10,28 +13,36 @@ export default function DeckPage() {
 
   return (
     <DeckShell>
-      <header className={styles.topbar}>
-        <a href="https://www.gennety.com" className={styles.brand} data-track="brand">
-          <Image src="/images/butterfly-burgundy-v3-transparent.svg" alt="" width={28} height={28} priority />
-          <span>Gennety</span>
-        </a>
-        <nav className={styles.topActions} aria-label="Deck actions">
-          <a href={DECK_PDF} download className={styles.quietLink} data-track="download:topbar" data-event="download">
-            Download PDF
-          </a>
-          <a href={mail} className={styles.pill} data-track="email:topbar">
-            Email Gleb
-          </a>
-        </nav>
-      </header>
+      <Navbar
+        actions={
+          <>
+            <Button
+              href={DECK_PDF}
+              download
+              variant="ghost"
+              size="sm"
+              className="hidden sm:inline-flex"
+              data-track="download:topbar"
+              data-event="download"
+            >
+              Download PDF
+            </Button>
+            <Button href={mail} variant="solid" size="sm" data-track="email:topbar">
+              Email Gleb
+            </Button>
+          </>
+        }
+      />
 
       <main id="main-content">
         <section className={styles.hero} data-deck-section="hero" aria-labelledby="deck-title">
-          <h1 id="deck-title" className={styles.statement}>
-            <span>Zero swiping.</span>
-            <span>Zero chats.</span>
-            <span>Real dates.</span>
-          </h1>
+          <Heading as="h1" id="deck-title">
+            <span className="block text-4xl sm:text-6xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter">
+              <span className="block">Zero swiping.</span>
+              <span className="block">Zero chats.</span>
+            </span>
+            <ScriptHighlight className="text-6xl md:text-8xl lg:text-9xl">Real dates.</ScriptHighlight>
+          </Heading>
           <p className={styles.lede}>
             Gennety is a personal AI matchmaker. It gets to know you, finds one person worth meeting,
             agrees on a time and books the place. You just show up.
@@ -41,19 +52,19 @@ export default function DeckPage() {
               {ROUND.stage}. Raising {ROUND.target}.
             </p>
             <div className={styles.heroActions}>
-              <a href="#walkthrough" className={styles.pill} data-track="hero:watch">
+              <Button href="#walkthrough" variant="solid" data-track="hero:watch">
                 Watch the walkthrough
-              </a>
-              <a href="#deck" className={styles.ghost} data-track="hero:deck">
+              </Button>
+              <Button href="#deck" variant="ghost" data-track="hero:deck">
                 Open the deck
-              </a>
+              </Button>
             </div>
           </div>
         </section>
 
         <section id="walkthrough" className={styles.block} data-deck-section="video" aria-labelledby="video-title">
           <div className={styles.blockHead}>
-            <h2 id="video-title">The app, start to finish</h2>
+            <Heading id="video-title">The app, start to finish</Heading>
             <p>One minute in the iOS app, from the first question to the date itself. Every screen is the real product.</p>
           </div>
           <WalkthroughVideo />
@@ -66,7 +77,7 @@ export default function DeckPage() {
         {APP_SCREENS.length > 0 && (
           <section className={styles.block} data-deck-section="screens" aria-labelledby="screens-title">
             <div className={styles.blockHead}>
-              <h2 id="screens-title">Inside the app</h2>
+              <Heading id="screens-title">Inside the app</Heading>
               <p>One screen for each step, in the order a person goes through them.</p>
             </div>
             <ol className={styles.screens}>
@@ -92,7 +103,7 @@ export default function DeckPage() {
 
         <section className={`${styles.block} ${styles.roundBlock}`} data-deck-section="round" aria-labelledby="round-title">
           <div className={styles.blockHead}>
-            <h2 id="round-title">The round</h2>
+            <Heading id="round-title">The round</Heading>
             <p>
               {ROUND.stage}, {ROUND.target}. Where the money goes and what it buys in 12 months.
             </p>
@@ -127,7 +138,7 @@ export default function DeckPage() {
 
         <section className={styles.block} data-deck-section="market" aria-labelledby="market-title">
           <div className={styles.blockHead}>
-            <h2 id="market-title">Others building AI matchmaking</h2>
+            <Heading id="market-title">Others building AI matchmaking</Heading>
             <p>The closest companies, and where they were covered.</p>
           </div>
           <ul className={styles.market}>
@@ -151,20 +162,20 @@ export default function DeckPage() {
         </section>
 
         <section className={styles.closing} data-deck-section="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title" className={styles.closingLine}>
+          <Heading id="contact-title" className="max-w-3xl text-4xl md:text-6xl lg:text-7xl leading-[1.1]">
             Let&apos;s bring dating back to real life.
-          </h2>
+          </Heading>
           <div className={styles.founder}>
             <p>
               {FOUNDER.name}, {FOUNDER.role}
             </p>
             <div className={styles.heroActions}>
-              <a href={mail} className={styles.pill} data-track="email:closing">
+              <Button href={mail} variant="solid" data-track="email:closing">
                 {FOUNDER.email}
-              </a>
-              <a href="https://www.gennety.com" className={styles.ghost} data-track="website:closing">
+              </Button>
+              <Button href="https://www.gennety.com" variant="ghost" data-track="website:closing">
                 gennety.com
-              </a>
+              </Button>
             </div>
           </div>
         </section>

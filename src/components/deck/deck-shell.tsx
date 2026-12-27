@@ -37,6 +37,13 @@ export function DeckShell({ children }: { children: React.ReactNode }) {
       if (!target) return;
       const name = target.dataset.track ?? "";
       deckTracker.track(target.dataset.event ?? "click", name);
+      // The shared navbar logo is a client-side link. Leave with a real page load,
+      // so the visit is closed and time on the home page is not counted here.
+      const plain = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+      if (name === "brand" && plain && target instanceof HTMLAnchorElement) {
+        event.preventDefault();
+        window.location.assign(target.href);
+      }
     };
     const onCopy = () => {
       const text = window.getSelection()?.toString() ?? "";

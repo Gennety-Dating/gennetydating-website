@@ -1,11 +1,4 @@
-import type { Metadata, Viewport } from "next";
-import { Geologica } from "next/font/google";
-
-const geologica = Geologica({
-  variable: "--font-geologica",
-  subsets: ["latin"],
-  display: "swap",
-});
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Gennety — Investor deck",
@@ -27,14 +20,6 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-  colorScheme: "light",
-  themeColor: "#FBF8F7",
-};
-
 export default function DeckLayout({ children }: { children: React.ReactNode }) {
-  return <div className={geologica.variable}>{children}</div>;
+  return children;
 }
