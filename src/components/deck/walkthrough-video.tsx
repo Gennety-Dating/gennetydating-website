@@ -67,16 +67,18 @@ export function WalkthroughVideo() {
 
   return (
     <div className={styles.videoFrame}>
-      <video
-        ref={video}
-        className={styles.video}
-        src={WALKTHROUGH.src}
-        poster={WALKTHROUGH.poster}
-        controls
-        playsInline
-        preload="metadata"
-        aria-label="Walkthrough of the Gennety iOS app"
-      />
+      <div className={styles.videoFade}>
+        <video
+          ref={video}
+          className={styles.video}
+          src={WALKTHROUGH.src}
+          poster={WALKTHROUGH.poster}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label="Walkthrough of the Gennety iOS app"
+        />
+      </div>
     </div>
   );
 }

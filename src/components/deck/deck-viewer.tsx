@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { DECK_PDF, DECK_SLIDES, deckSlideSrc } from "@/lib/deck-content";
+import { Heading } from "@/components/ui/typography";
 import { deckTracker } from "@/lib/deck-tracker";
 import styles from "./deck.module.css";
 
@@ -147,7 +148,7 @@ export function DeckViewer() {
   return (
     <div ref={section}>
       <div className={styles.blockHead}>
-        <h2 id="deck-heading">The deck</h2>
+        <Heading id="deck-heading">The deck</Heading>
         <p className={styles.deckLinks}>
           <button type="button" className={styles.textButton} onClick={() => setFullscreen(true)}>
             <Maximize2 aria-hidden="true" /> Full screen

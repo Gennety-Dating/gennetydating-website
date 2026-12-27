@@ -7,16 +7,19 @@ import { cn } from "@/lib/utils";
 interface HeadingProps {
   children: React.ReactNode;
   as?: "h1" | "h2" | "h3";
+  id?: string;
   className?: string;
 }
 
 export function Heading({
   children,
   as: Tag = "h2",
+  id,
   className,
 }: HeadingProps) {
   return (
     <Tag
+      id={id}
       className={cn(
         "font-sans font-bold tracking-tight text-heading-white",
         Tag === "h1" && "text-4xl md:text-6xl lg:text-7xl leading-[1.1]",
