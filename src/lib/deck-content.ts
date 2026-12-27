@@ -33,7 +33,7 @@ export const FOUNDER = {
 
 export const ROUND = {
   stage: "Pre-seed",
-  target: "$300K",
+  target: "$820K",
   proceeds: [
     { share: 60, title: "Viral UGC & shows", detail: "Organic video engines, street activations and local media production." },
     { share: 25, title: "Offline pop-ups", detail: "Community events that seed dense launch cohorts." },
